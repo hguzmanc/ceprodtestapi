@@ -1,0 +1,28 @@
+# Testing Framework
+pytest==7.4.3
+pytest-bdd==6.1.1
+pytest-html==4.1.1
+pytest-xdist==3.3.1
+
+# Screenplay Pattern
+screenplay==1.0.0
+
+# Web Automation
+selenium==4.15.2
+webdriver-manager==4.0.1
+
+# API Testing
+requests==2.31.0
+httpx==0.25.2
+
+# Data Handling
+pydantic==2.5.0
+faker==20.1.0
+
+# Reporting
+allure-pytest==2.13.2
+allure-python-commons==2.13.2
+
+# Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
