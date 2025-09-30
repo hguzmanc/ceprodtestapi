@@ -5,7 +5,7 @@ pytest-html==4.1.1
 pytest-xdist==3.3.1
 
 # Screenplay Pattern
-screenplay==1.0.0
+screenplay==0.1.5
 
 # Web Automation
 selenium==4.15.2
@@ -16,7 +16,7 @@ requests==2.31.0
 httpx==0.25.2
 
 # Data Handling
-pydantic==2.5.0
+pydantic>=2.0.0
 faker==20.1.0
 
 # Reporting

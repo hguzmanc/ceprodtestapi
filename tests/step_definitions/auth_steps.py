@@ -5,16 +5,18 @@ import pytest
 from pytest_bdd import given, when, then, parsers
 from tests.screenplay.actors.actor import Actor
 from tests.screenplay.tasks.api_tasks import MakePostRequest, SetApiAuth, SetApiBaseUrl
+from tests.config import API_BASE_URL, TEST_USERNAME, TEST_PASSWORD
 from tests.screenplay.questions.api_questions import (
     ResponseStatus, ResponseJson, ResponseText, JsonFieldValue, IsSuccessful
 )
+from tests.models import LoginRequest, LoginResponse, AuthErrorResponse, validate_api_response
 
 
 # Background steps
 @given("la API de Farmacorp está ejecutándose")
 def farmacorp_api_is_running(api_actor: Actor):
     """La API de Farmacorp está ejecutándose."""
-    api_actor.attempts_to(SetApiBaseUrl("https://solirisws-develop.farmacorp.com"))
+    api_actor.attempts_to(SetApiBaseUrl(API_BASE_URL))
 
 
 @given("tengo credenciales válidas de API")
@@ -33,8 +35,8 @@ def have_valid_user_credentials(username: str, api_actor: Actor):
     """Tengo credenciales válidas de usuario."""
     if username == "ceprod":
         credentials = {
-            "username": "ceprod",
-            "password": "CeprodAdmin2025"
+            "username": TEST_USERNAME,
+            "password": TEST_PASSWORD
         }
     else:
         credentials = {
@@ -138,7 +140,7 @@ def response_should_contain_access_token(api_actor: Actor):
     response = api_actor.recall("last_response")
     
     # Check for common token field names
-    token_fields = ["token", "access_token", "accessToken", "auth_token", "jwt"]
+    token_fields = ["accessToken"]
     response_json = api_actor.asks_for(ResponseJson(response))
     
     has_token = any(field in response_json for field in token_fields)
@@ -184,3 +186,18 @@ def response_should_contain_validation_errors(api_actor: Actor):
                       for field in response_json.values() if isinstance(field, (str, dict)))
     
     assert has_validation_errors or field_errors, f"Response should contain validation errors. Available fields: {list(response_json.keys())}"
+
+
+@then(parsers.parse('el mensaje de error debe ser "{expected_message}"'))
+def error_message_should_be(expected_message: str, api_actor: Actor):
+    """Valida que el mensaje de error sea exactamente el esperado."""
+    response = api_actor.recall("last_response")
+    try:
+        response_json = api_actor.asks_for(ResponseJson(response))
+        actual_message = str(response_json.get("message", "")).strip()
+    except Exception:
+        actual_message = api_actor.asks_for(ResponseText(response)).strip()
+    assert actual_message == expected_message, f"Expected error message '{expected_message}', got '{actual_message}'"
+
+
+# Steps de GET movidos a tests/step_definitions/bussines_units_steps.py

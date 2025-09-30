@@ -18,7 +18,7 @@
     "username": "ceprod"
   },
   "api_config": {
-    "base_url": "https://solirisws-develop.farmacorp.com",
+    "base_url": "https://solirisws-develop.farmacorp.com/ceprod-backend/",
     "login_endpoint": "/api/v1/auth/login",
     "timeout": 30
   }

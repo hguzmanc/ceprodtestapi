@@ -4,6 +4,18 @@ Robust pytest configuration with error handling.
 import pytest
 import os
 import sys
+try:
+    from tests.config import API_BASE_URL, API_TIMEOUT
+except ImportError:
+    # Fallback cuando pytest no trata 'tests' como paquete
+    import sys
+    import os
+    # Agregar el directorio padre al path para importar config
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    parent_dir = os.path.dirname(current_dir)
+    if parent_dir not in sys.path:
+        sys.path.insert(0, parent_dir)
+    from tests.config import API_BASE_URL, API_TIMEOUT
 
 
 @pytest.fixture(scope="session")
@@ -14,8 +26,8 @@ def environment():
     try:
         return {
             'environment': os.getenv('ENVIRONMENT', 'dev'),
-            'api_base_url': os.getenv('API_BASE_URL', 'https://solirisws-develop.farmacorp.com'),
-            'api_timeout': int(os.getenv('API_TIMEOUT', '30')),
+            'api_base_url': API_BASE_URL,
+            'api_timeout': API_TIMEOUT,
             'api_retries': int(os.getenv('API_RETRIES', '3')),
             'bearer_token': os.getenv('BEARER_TOKEN', ''),
             'test_username': os.getenv('TEST_USERNAME', 'ceprod'),
@@ -25,8 +37,8 @@ def environment():
         print(f"Warning: Error parsing environment variables: {e}")
         return {
             'environment': 'dev',
-            'api_base_url': 'https://solirisws-develop.farmacorp.com',
-            'api_timeout': 30,
+            'api_base_url': API_BASE_URL,
+            'api_timeout': API_TIMEOUT,
             'api_retries': 3,
             'bearer_token': '',
             'test_username': 'ceprod',
