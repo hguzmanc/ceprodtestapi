@@ -7,7 +7,7 @@ import os
 # URL base de la API, con fallback al entorno si no está definida la variable
 API_BASE_URL = os.getenv(
     "API_BASE_URL",
-    "https://solirisws-develop.farmacorp.com/ceprod-backend",
+    "https://solirisws-develop.farmacorp.com/ceprod-backend/api/v1",
 ).rstrip("/")
 
 # Timeout por defecto para requests

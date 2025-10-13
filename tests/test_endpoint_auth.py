@@ -14,7 +14,7 @@ class TestFarmacorpAuthEndpoint:
     """
     
     BASE_URL = API_BASE_URL
-    LOGIN_ENDPOINT = "/api/v1/auth/login"
+    LOGIN_ENDPOINT = "/auth/login"
     
     @pytest.fixture
     def valid_credentials(self):

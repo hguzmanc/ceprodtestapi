@@ -3,7 +3,7 @@ Actor implementation for Screenplay pattern.
 An Actor represents a user or system that can perform actions and ask questions.
 """
 from typing import Dict, Any, List
-from .abilities.ability import Ability
+from tests.screenplay.abilities.ability import Ability
 
 
 class Actor:

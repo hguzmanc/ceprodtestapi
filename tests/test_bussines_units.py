@@ -8,8 +8,8 @@ from .models import BusinessUnitsResponse, validate_api_response, ValidationResu
 
 
 BASE_URL = API_BASE_URL
-LOGIN_ENDPOINT = "/api/v1/auth/login"
-BUSSINES_UNITS_ENDPOINT = "/api/v1/bussines-units"
+LOGIN_ENDPOINT = "/auth/login"
+BUSSINES_UNITS_ENDPOINT = "/bussines-units"
 
 
 @pytest.fixture
